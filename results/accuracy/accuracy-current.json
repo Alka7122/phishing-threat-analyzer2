@@ -1,0 +1,73 @@
+{
+  "note": "External benchmarks were reused during development. Scores do not establish deployment accuracy.",
+  "url": {
+    "source": "PhreshPhish official test split",
+    "raw_rows": 168060,
+    "supported_raw_rows": 167949,
+    "evaluated_unique_rows": 165906,
+    "risk_flagged": {
+      "rows": 165906,
+      "tn": 89020,
+      "fp": 2218,
+      "fn": 11486,
+      "tp": 63182,
+      "false_positive_rate": 0.024310046252657883,
+      "precision": 0.9660856269113149,
+      "recall": 0.846172389778754,
+      "f1": 0.9021618071222549,
+      "accuracy": 0.9173990090774294,
+      "threshold": 0.5
+    },
+    "phishing_verdict": {
+      "rows": 165906,
+      "tn": 89309,
+      "fp": 1929,
+      "fn": 11617,
+      "tp": 63051,
+      "false_positive_rate": 0.0211425064118021,
+      "precision": 0.9703139427516159,
+      "recall": 0.8444179568221996,
+      "f1": 0.9029989688359302,
+      "accuracy": 0.9183513555868986,
+      "threshold": 0.5
+    }
+  },
+  "email": {
+    "source": "TREC_06; broad unwanted-mail labels, not verified strict phishing",
+    "complete_only": {
+      "rows": 16085,
+      "evaluated_complete": 16067,
+      "abstained": 18,
+      "coverage": 0.9988809449797948,
+      "positive_verdict": "suspicious",
+      "complete_verdict_counts": {
+        "Safe": 11564,
+        "Suspicious": 3107,
+        "Phishing": 1396
+      },
+      "complete_confusion_matrix": {
+        "tn": 11054,
+        "fp": 1044,
+        "fn": 510,
+        "tp": 3459
+      },
+      "complete_accuracy": 0.9032800149374495,
+      "complete_precision": 0.7681545636242505,
+      "complete_recall": 0.871504157218443,
+      "complete_f1": 0.81657223796034
+    },
+    "all_displayed_risk": {
+      "rows": 16085,
+      "tn": 11054,
+      "fp": 1055,
+      "fn": 510,
+      "tp": 3466,
+      "false_positive_rate": 0.08712527871830869,
+      "precision": 0.7666445476664455,
+      "recall": 0.8717303822937625,
+      "f1": 0.8158173472990466,
+      "accuracy": 0.9027043829654958,
+      "threshold": 0.5
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_commit": "fa05a3680afaa1c617e2093346f26ce40b14f8ef",
+  "pull_request": "https://github.com/Alka7122/phishing-threat-analyzer/pull/2",
+  "local_tests": 116,
+  "example_checks": 29,
+  "example_web_matches": 29,
+  "examples_false_alarms_before": 8,
+  "examples_false_alarms_after": 1,
+  "ci": [
+    {
+      "name": "tests (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "name": "tests (windows-latest)",
+      "conclusion": "success"
+    }
+  ],
+  "running_url": "http://127.0.0.1:5000",
+  "report": "docs/accuracy-evaluation.md"
+}

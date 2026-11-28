@@ -1,0 +1,171 @@
+{
+  "merged_commit": "7e7f8c975cc5a9b90fdaae92ce4113bfe0bc8994",
+  "automated_tests": 102,
+  "url_training_rows": 235370,
+  "email_training_rows": 44671,
+  "live_http_cases": [
+    {
+      "case": "empty_url",
+      "passed": true,
+      "status": 200,
+      "verdict": null,
+      "incomplete": false,
+      "seconds": 0.028,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "invalid_url",
+      "passed": true,
+      "status": 200,
+      "verdict": null,
+      "incomplete": false,
+      "seconds": 0.002,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "invalid_port",
+      "passed": true,
+      "status": 200,
+      "verdict": null,
+      "incomplete": false,
+      "seconds": 0.002,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "normal_url",
+      "passed": true,
+      "status": 200,
+      "verdict": "No threat detected",
+      "incomplete": false,
+      "seconds": 0.234,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "risky_url",
+      "passed": true,
+      "status": 200,
+      "verdict": "Phishing",
+      "incomplete": false,
+      "seconds": 0.026,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "normal_email",
+      "passed": true,
+      "status": 200,
+      "verdict": "Suspicious",
+      "incomplete": false,
+      "seconds": 0.114,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "security_advice",
+      "passed": true,
+      "status": 200,
+      "verdict": "Suspicious",
+      "incomplete": false,
+      "seconds": 0.005,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "encoded_html_link",
+      "passed": true,
+      "status": 200,
+      "verdict": "Phishing",
+      "incomplete": false,
+      "seconds": 0.023,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "malformed_link",
+      "passed": true,
+      "status": 200,
+      "verdict": "Suspicious",
+      "incomplete": true,
+      "seconds": 0.004,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "mixed_links",
+      "passed": true,
+      "status": 200,
+      "verdict": "Phishing",
+      "incomplete": true,
+      "seconds": 0.023,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "duplicate_links",
+      "passed": true,
+      "status": 200,
+      "verdict": "Suspicious",
+      "incomplete": false,
+      "seconds": 0.052,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "link_limit",
+      "passed": true,
+      "status": 200,
+      "verdict": "Phishing",
+      "incomplete": true,
+      "seconds": 2.025,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "escaped_form",
+      "passed": true,
+      "status": 200,
+      "verdict": "Suspicious",
+      "incomplete": false,
+      "seconds": 0.019,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "oversized_request",
+      "passed": true,
+      "status": 413
+    }
+  ],
+  "warm_url_request_seconds": [
+    0.041,
+    0.048,
+    0.046
+  ],
+  "note": "These are functional examples, not an independent accuracy evaluation.",
+  "cli_cases": [
+    {
+      "case": "url_cli",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "case": "multiline_email_cli",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "browser_checks": [
+    "Invalid URL error preserves input",
+    "Complete real-model URL analysis",
+    "Entity-encoded HTML destination extracted and classified",
+    "Malformed link preserves phishing evidence and shows incomplete status",
+    "Forms and results rendered successfully; no browser error/warning logs"
+  ],
+  "observed_limitations": [
+    "An ordinary meeting email with zero rule score is classified Suspicious by the email model.",
+    "Security advice with zero rule score is also classified Suspicious by the email model.",
+    "Functional checks do not establish independent detection accuracy."
+  ],
+  "model_artifacts": [
+    {
+      "file": "email_logistic_regression.pkl",
+      "bytes": 1405987
+    },
+    {
+      "file": "url_random_forest.pkl",
+      "bytes": 20363607
+    }
+  ],
+  "final_server_status": 200
+}

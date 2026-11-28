@@ -1,0 +1,44 @@
+Phishing Threat Analyzer — accuracy update, 1 November 2026
+
+RUN THE PROJECT
+===============
+
+Double-click Start-Project.cmd, then open http://127.0.0.1:5000
+
+This folder includes the updated source, datasets, documentation and both
+trained v2 models. On this computer the launcher uses the verified Python
+environment; on another computer follow README.md to create a local .venv.
+
+FIND DOCUMENTATION AND RESULTS
+=============================
+
+README.md: setup, commands, and folder guide.
+docs/README.md: architecture, accuracy, requirements, and historical records.
+app/ml/README.md: prediction, training, evaluation, and experiment modules.
+results/README.md: saved reports and screenshots grouped by purpose.
+
+RECORDED DELIVERY STATUS — 1 NOVEMBER 2026
+=======================================
+
+The delivery notes recorded that the updated project was running at
+http://127.0.0.1:5000 from this folder. Start it with the launcher to run it now.
+Test counts and pull-request status below are the original delivery record.
+
+116 automated tests pass. All 29 examples agree with the web route.
+Examples now have one false alarm instead of eight; all eight threat-style
+examples remain flagged. Larger tests also show lower recall, so review the
+tradeoff in docs/accuracy-evaluation.md and its JSON evidence.
+
+A security-advice example remains a false alarm. This is not a safety guarantee.
+results/runtime/runtime-test-results.json records the earlier merged version.
+Accuracy-update evidence: docs/accuracy-evaluation.json and
+results/examples/EXAMPLE-TEST-RESULTS.md.
+
+SOURCE RECORD
+=============
+
+Source: https://github.com/Alka7122/phishing-threat-analyzer
+
+Draft accuracy pull request (not merged):
+https://github.com/Alka7122/phishing-threat-analyzer/pull/2
+Source commit: fa05a3680afaa1c617e2093346f26ce40b14f8ef

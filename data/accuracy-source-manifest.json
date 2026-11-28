@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-01",
+  "url": {
+    "repository": "phreshphish/phreshphish",
+    "revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+    "legacy_source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset"
+  },
+  "email": {
+    "email_record": "https://zenodo.org/records/8339691",
+    "publisher_md5": {
+      "CEAS_08.csv": "1f0d59191eec892a709995d48cd8decb",
+      "SpamAssasin.csv": "d921e0b2333bfaa058bd38193e6b3fbd",
+      "Enron.csv": "10489e0fdcc8af6fe62135c689367d40",
+      "Nazario_5.csv": "45db8330ea4aabbf72f5199949ae03e5",
+      "TREC_06.csv": "b840dc9477f86c098a71a0dfd25c928e"
+    },
+    "advice_repository": "OWASP/CheatSheetSeries",
+    "advice_revision": "1abd8667e9311f7ae54eb9be8fc1e28cc6a15de9",
+    "advice_documents": [
+      "Authentication_Cheat_Sheet.md",
+      "Authentication_Patterns_Cheat_Sheet.md",
+      "Credential_Stuffing_Prevention_Cheat_Sheet.md",
+      "Forgot_Password_Cheat_Sheet.md",
+      "Multifactor_Authentication_Cheat_Sheet.md",
+      "Password_Storage_Cheat_Sheet.md",
+      "Session_Management_Cheat_Sheet.md",
+      "User_Privacy_Protection_Cheat_Sheet.md"
+    ],
+    "advice_license": "CC-BY-SA-4.0"
+  },
+  "local_files": {
+    "data/PhiUSIIL_Phishing_URL_Dataset.csv": {
+      "sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+      "bytes": 56854345
+    },
+    "data/url_v2_train.csv": {
+      "sha256": "c189165b20d04173a95c78076e6d4754c7cf5d4ed511d214312dd00edf94acfc",
+      "bytes": 70734079
+    },
+    "data/url_v2_test.csv": {
+      "sha256": "d900c772586bdda47129ef6398673f248b1d11da098ee528942d2f8d9263a680",
+      "bytes": 24413552
+    },
+    "data/email/security_advice.csv": {
+      "sha256": "6b419da914383ecdebf2a9fc3edc76f773eaa2d31286d35a6f6bef5c7d743bdd",
+      "bytes": 239430
+    },
+    "data/email/CEAS_08.csv": {
+      "publisher_md5": "1f0d59191eec892a709995d48cd8decb",
+      "verified_md5": "1f0d59191eec892a709995d48cd8decb",
+      "bytes": 67902056
+    },
+    "data/email/SpamAssasin.csv": {
+      "publisher_md5": "d921e0b2333bfaa058bd38193e6b3fbd",
+      "verified_md5": "d921e0b2333bfaa058bd38193e6b3fbd",
+      "bytes": 14879195
+    },
+    "data/email/Enron.csv": {
+      "publisher_md5": "10489e0fdcc8af6fe62135c689367d40",
+      "verified_md5": "10489e0fdcc8af6fe62135c689367d40",
+      "bytes": 44837129
+    },
+    "data/email/Nazario_5.csv": {
+      "publisher_md5": "45db8330ea4aabbf72f5199949ae03e5",
+      "verified_md5": "45db8330ea4aabbf72f5199949ae03e5",
+      "bytes": 11755517
+    },
+    "data/email/TREC_06.csv": {
+      "publisher_md5": "b840dc9477f86c098a71a0dfd25c928e",
+      "verified_md5": "b840dc9477f86c098a71a0dfd25c928e",
+      "bytes": 41922386
+    }
+  }
+}

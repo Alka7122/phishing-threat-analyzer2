@@ -1,0 +1,4 @@
+-r requirements.txt
+pyarrow==26.0.0
+fsspec[http]==2026.9.0
+tldextract==5.4.0

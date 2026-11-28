@@ -1,0 +1,1020 @@
+{
+  "summary": {
+    "total_examples": 29,
+    "web_matches": 29,
+    "assessments": {
+      "As expected": 12,
+      "Risk flagged": 8,
+      "Rejected correctly": 5,
+      "FALSE POSITIVE": 1,
+      "Incomplete reported": 1,
+      "Phishing retained; incomplete": 1,
+      "Optional sender omission explained": 1
+    },
+    "url_threshold": 0.6849100419271839,
+    "email_threshold": 0.5183699482726079,
+    "note": "Handcrafted examples test behavior, not independent detection accuracy. Benign describes the intended synthetic scenario; phishing-style URLs are illustrative and were not visited."
+  },
+  "examples": [
+    {
+      "id": "U01",
+      "type": "url",
+      "input": {
+        "id": "U01",
+        "kind": "benign",
+        "url": "https://example.com"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://example.com",
+        "analysis_complete": true,
+        "classification": "Safe",
+        "rule_classification": "Safe",
+        "rule_score": 0,
+        "ml_classification": "Legitimate",
+        "ml_phishing_score": 0.41263327517350895,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as legitimate",
+          "Rule-based analyzer found no suspicious indicators"
+        ]
+      },
+      "assessment": "As expected",
+      "duration_ms": 699.42,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U02",
+      "type": "url",
+      "input": {
+        "id": "U02",
+        "kind": "benign",
+        "url": "https://www.google.com"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://www.google.com",
+        "analysis_complete": true,
+        "classification": "Safe",
+        "rule_classification": "Safe",
+        "rule_score": 0,
+        "ml_classification": "Legitimate",
+        "ml_phishing_score": 0.6791070210827219,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as legitimate",
+          "Rule-based analyzer found no suspicious indicators"
+        ]
+      },
+      "assessment": "As expected",
+      "duration_ms": 31.06,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U03",
+      "type": "url",
+      "input": {
+        "id": "U03",
+        "kind": "benign",
+        "url": "https://www.wikipedia.org"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://www.wikipedia.org",
+        "analysis_complete": true,
+        "classification": "Safe",
+        "rule_classification": "Safe",
+        "rule_score": 0,
+        "ml_classification": "Legitimate",
+        "ml_phishing_score": 0.00045269514255555956,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as legitimate",
+          "Rule-based analyzer found no suspicious indicators"
+        ]
+      },
+      "assessment": "As expected",
+      "duration_ms": 27.77,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U04",
+      "type": "url",
+      "input": {
+        "id": "U04",
+        "kind": "benign",
+        "url": "https://github.com"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://github.com",
+        "analysis_complete": true,
+        "classification": "Safe",
+        "rule_classification": "Safe",
+        "rule_score": 0,
+        "ml_classification": "Legitimate",
+        "ml_phishing_score": 0.5099673820042321,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as legitimate",
+          "Rule-based analyzer found no suspicious indicators"
+        ]
+      },
+      "assessment": "As expected",
+      "duration_ms": 32.43,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U05",
+      "type": "url",
+      "input": {
+        "id": "U05",
+        "kind": "benign",
+        "url": "https://www.microsoft.com"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://www.microsoft.com",
+        "analysis_complete": true,
+        "classification": "Safe",
+        "rule_classification": "Safe",
+        "rule_score": 0,
+        "ml_classification": "Legitimate",
+        "ml_phishing_score": 0.08851823153252972,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as legitimate",
+          "Rule-based analyzer found no suspicious indicators"
+        ]
+      },
+      "assessment": "As expected",
+      "duration_ms": 27.71,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U06",
+      "type": "url",
+      "input": {
+        "id": "U06",
+        "kind": "benign",
+        "url": "https://accounts.google.com/signin"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://accounts.google.com/signin",
+        "analysis_complete": true,
+        "classification": "Safe",
+        "rule_classification": "Safe",
+        "rule_score": 10,
+        "ml_classification": "Legitimate",
+        "ml_phishing_score": 0.35232652611016446,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as legitimate",
+          "Rule-based analyzer found some low-weight suspicious indicators",
+          "Suspicious keyword detected: account",
+          "Suspicious keyword detected: signin"
+        ]
+      },
+      "assessment": "As expected",
+      "duration_ms": 27.28,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U07",
+      "type": "url",
+      "input": {
+        "id": "U07",
+        "kind": "benign",
+        "url": "https://example.com/docs/Getting-Started?version=1"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://example.com/docs/Getting-Started?version=1",
+        "analysis_complete": true,
+        "classification": "Safe",
+        "rule_classification": "Safe",
+        "rule_score": 0,
+        "ml_classification": "Legitimate",
+        "ml_phishing_score": 0.5817059869360823,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as legitimate",
+          "Rule-based analyzer found no suspicious indicators"
+        ]
+      },
+      "assessment": "As expected",
+      "duration_ms": 26.76,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U08",
+      "type": "url",
+      "input": {
+        "id": "U08",
+        "kind": "phishing_style",
+        "url": "http://192.0.2.1/login/verify-account?password=x"
+      },
+      "result": {
+        "valid": true,
+        "url": "http://192.0.2.1/login/verify-account?password=x",
+        "analysis_complete": true,
+        "classification": "Phishing",
+        "rule_classification": "Phishing",
+        "rule_score": 55,
+        "ml_classification": "Phishing",
+        "ml_phishing_score": 0.9834287833956415,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as phishing",
+          "Rule-based threat score reached the phishing range",
+          "URL uses an IP address instead of a domain name",
+          "URL does not use HTTPS",
+          "Suspicious keyword detected: login",
+          "Suspicious keyword detected: verify",
+          "Suspicious keyword detected: account",
+          "Suspicious keyword detected: password"
+        ]
+      },
+      "assessment": "Risk flagged",
+      "duration_ms": 27.77,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U09",
+      "type": "url",
+      "input": {
+        "id": "U09",
+        "kind": "phishing_style",
+        "url": "https://www.microsoft.com@account-check.example/login/verify"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://www.microsoft.com@account-check.example/login/verify",
+        "analysis_complete": true,
+        "classification": "Phishing",
+        "rule_classification": "Suspicious",
+        "rule_score": 35,
+        "ml_classification": "Phishing",
+        "ml_phishing_score": 0.9757320606757158,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as phishing",
+          "Rule-based threat score reached the suspicious range",
+          "URL contains an @ symbol that may hide the real destination",
+          "Suspicious keyword detected: login",
+          "Suspicious keyword detected: verify",
+          "Suspicious keyword detected: account"
+        ]
+      },
+      "assessment": "Risk flagged",
+      "duration_ms": 27.31,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U10",
+      "type": "url",
+      "input": {
+        "id": "U10",
+        "kind": "phishing_style",
+        "url": "http://secure-login-bank.example/verify-account?password=update"
+      },
+      "result": {
+        "valid": true,
+        "url": "http://secure-login-bank.example/verify-account?password=update",
+        "analysis_complete": true,
+        "classification": "Phishing",
+        "rule_classification": "Suspicious",
+        "rule_score": 40,
+        "ml_classification": "Phishing",
+        "ml_phishing_score": 0.988822399278594,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as phishing",
+          "Rule-based threat score reached the suspicious range",
+          "URL does not use HTTPS",
+          "Suspicious keyword detected: login",
+          "Suspicious keyword detected: verify",
+          "Suspicious keyword detected: account",
+          "Suspicious keyword detected: secure",
+          "Suspicious keyword detected: update",
+          "Suspicious keyword detected: password"
+        ]
+      },
+      "assessment": "Risk flagged",
+      "duration_ms": 28.27,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U11",
+      "type": "url",
+      "input": {
+        "id": "U11",
+        "kind": "phishing_style",
+        "url": "https://paypal.com.login-check.example/verify-account"
+      },
+      "result": {
+        "valid": true,
+        "url": "https://paypal.com.login-check.example/verify-account",
+        "analysis_complete": true,
+        "classification": "Phishing",
+        "rule_classification": "Safe",
+        "rule_score": 15,
+        "ml_classification": "Phishing",
+        "ml_phishing_score": 0.9596177537657569,
+        "ml_threshold": 0.6849100419271839,
+        "explanations": [
+          "Machine-learning model classified the URL as phishing",
+          "Rule-based analyzer found some low-weight suspicious indicators",
+          "Suspicious keyword detected: login",
+          "Suspicious keyword detected: verify",
+          "Suspicious keyword detected: account"
+        ]
+      },
+      "assessment": "Risk flagged",
+      "duration_ms": 27.92,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U12",
+      "type": "url",
+      "input": {
+        "id": "U12",
+        "kind": "invalid",
+        "url": "not a url"
+      },
+      "result": {
+        "valid": false,
+        "error": "URL contains whitespace or invalid control characters."
+      },
+      "assessment": "Rejected correctly",
+      "duration_ms": 0.01,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U13",
+      "type": "url",
+      "input": {
+        "id": "U13",
+        "kind": "invalid",
+        "url": "https://example.com:abc"
+      },
+      "result": {
+        "valid": false,
+        "error": "Port could not be cast to integer value as 'abc'"
+      },
+      "assessment": "Rejected correctly",
+      "duration_ms": 0.03,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "U14",
+      "type": "url",
+      "input": {
+        "id": "U14",
+        "kind": "invalid",
+        "url": "https://[broken"
+      },
+      "result": {
+        "valid": false,
+        "error": "Invalid IPv6 URL"
+      },
+      "assessment": "Rejected correctly",
+      "duration_ms": 0.02,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E01",
+      "type": "email",
+      "input": {
+        "id": "E01",
+        "name": "Meeting invitation",
+        "kind": "benign",
+        "sender": "alice@example.com",
+        "subject": "Meeting tomorrow",
+        "body": "Hi Bob, see you at the meeting tomorrow."
+      },
+      "result": {
+        "valid": true,
+        "sender": "alice@example.com",
+        "subject": "Meeting tomorrow",
+        "classification": "Safe",
+        "email_classification": "Safe",
+        "email_score": 0,
+        "sender_checked": true,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Email ML did not exceed its suspicious-class threshold (0.17% < 52%)."
+        ],
+        "base_classification": "Safe",
+        "email_ml_classification": "Legitimate",
+        "email_ml_score": 0.0016877659073377585,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "As expected",
+      "duration_ms": 369.21,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E02",
+      "type": "email",
+      "input": {
+        "id": "E02",
+        "name": "Lunch invitation",
+        "kind": "benign",
+        "sender": "friend@example.com",
+        "subject": "Lunch",
+        "body": "Are you free for lunch at 12? See you at the cafe."
+      },
+      "result": {
+        "valid": true,
+        "sender": "friend@example.com",
+        "subject": "Lunch",
+        "classification": "Safe",
+        "email_classification": "Safe",
+        "email_score": 0,
+        "sender_checked": true,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Email ML did not exceed its suspicious-class threshold (38.94% < 52%)."
+        ],
+        "base_classification": "Safe",
+        "email_ml_classification": "Legitimate",
+        "email_ml_score": 0.38937882620559683,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "As expected",
+      "duration_ms": 5.79,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E03",
+      "type": "email",
+      "input": {
+        "id": "E03",
+        "name": "Project follow-up",
+        "kind": "benign",
+        "sender": "colleague@example.com",
+        "subject": "Project notes",
+        "body": "Hi, I attached the notes from today's discussion. Thanks for your help."
+      },
+      "result": {
+        "valid": true,
+        "sender": "colleague@example.com",
+        "subject": "Project notes",
+        "classification": "Safe",
+        "email_classification": "Safe",
+        "email_score": 0,
+        "sender_checked": true,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Email ML did not exceed its suspicious-class threshold (0.04% < 52%)."
+        ],
+        "base_classification": "Safe",
+        "email_ml_classification": "Legitimate",
+        "email_ml_score": 0.0004353405716178502,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "As expected",
+      "duration_ms": 3.32,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E04",
+      "type": "email",
+      "input": {
+        "id": "E04",
+        "name": "Security advice",
+        "kind": "benign",
+        "sender": "it@company.example",
+        "subject": "Security guidance",
+        "body": "Never share your password or login details. Do not click here. Your account has not been suspended. No payment is required."
+      },
+      "result": {
+        "valid": true,
+        "sender": "it@company.example",
+        "subject": "Security guidance",
+        "classification": "Suspicious",
+        "email_classification": "Safe",
+        "email_score": 0,
+        "sender_checked": true,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Email ML suspicious-class score: 99.84% (threshold 52%). This signal does not establish phishing."
+        ],
+        "base_classification": "Safe",
+        "email_ml_classification": "Suspicious",
+        "email_ml_score": 0.9983993528743722,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "FALSE POSITIVE",
+      "duration_ms": 7.15,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E05",
+      "type": "email",
+      "input": {
+        "id": "E05",
+        "name": "Routine invoice",
+        "kind": "benign",
+        "sender": "billing@company.example",
+        "subject": "Invoice for last month's services",
+        "body": "Attached is the invoice for work completed last month. The agreed payment date is Friday. Contact your usual account manager with questions."
+      },
+      "result": {
+        "valid": true,
+        "sender": "billing@company.example",
+        "subject": "Invoice for last month's services",
+        "classification": "Safe",
+        "email_classification": "Safe",
+        "email_score": 15,
+        "sender_checked": true,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Suspicious phrase detected: payment",
+          "Financial request language detected",
+          "Email ML did not exceed its suspicious-class threshold (9.16% < 52%)."
+        ],
+        "base_classification": "Safe",
+        "email_ml_classification": "Legitimate",
+        "email_ml_score": 0.091556858523625,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "As expected",
+      "duration_ms": 3.46,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E06",
+      "type": "email",
+      "input": {
+        "id": "E06",
+        "name": "Routine password notification",
+        "kind": "benign",
+        "sender": "notifications@company.example",
+        "subject": "Password changed",
+        "body": "Your password was changed. If this was you, no action is needed. Open your usual account settings if you have questions."
+      },
+      "result": {
+        "valid": true,
+        "sender": "notifications@company.example",
+        "subject": "Password changed",
+        "classification": "Safe",
+        "email_classification": "Safe",
+        "email_score": 5,
+        "sender_checked": true,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Suspicious phrase detected: password",
+          "Email ML did not exceed its suspicious-class threshold (4.29% < 52%)."
+        ],
+        "base_classification": "Safe",
+        "email_ml_classification": "Legitimate",
+        "email_ml_score": 0.042884866335707685,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "As expected",
+      "duration_ms": 4.52,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E07",
+      "type": "email",
+      "input": {
+        "id": "E07",
+        "name": "Urgent account/payment lure",
+        "kind": "phishing_style",
+        "sender": "security-alert@account-check.example",
+        "subject": "Urgent security alert",
+        "body": "Your account is suspended. Verify your account immediately and make payment at http://192.0.2.1/login/verify-account?password=x"
+      },
+      "result": {
+        "valid": true,
+        "sender": "security-alert@account-check.example",
+        "subject": "Urgent security alert",
+        "classification": "Phishing",
+        "email_classification": "Phishing",
+        "email_score": 90,
+        "sender_checked": true,
+        "urls": [
+          "http://192.0.2.1/login/verify-account?password=x"
+        ],
+        "url_results": [
+          {
+            "url": "http://192.0.2.1/login/verify-account?password=x",
+            "valid": true,
+            "analysis_complete": true,
+            "classification": "Phishing",
+            "rule_classification": "Phishing",
+            "rule_score": 55,
+            "ml_classification": "Phishing",
+            "ml_phishing_score": 0.9834287833956415,
+            "ml_threshold": 0.6849100419271839,
+            "explanations": [
+              "Machine-learning model classified the URL as phishing",
+              "Rule-based threat score reached the phishing range",
+              "URL uses an IP address instead of a domain name",
+              "URL does not use HTTPS",
+              "Suspicious keyword detected: login",
+              "Suspicious keyword detected: verify",
+              "Suspicious keyword detected: account",
+              "Suspicious keyword detected: password"
+            ]
+          }
+        ],
+        "phishing_urls": [
+          "http://192.0.2.1/login/verify-account?password=x"
+        ],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Suspicious sender term detected: security-alert",
+          "Suspicious phrase detected: urgent",
+          "Suspicious phrase detected: verify your account",
+          "Suspicious phrase detected: password",
+          "Suspicious phrase detected: login",
+          "Suspicious phrase detected: suspended",
+          "Suspicious phrase detected: payment",
+          "Suspicious phrase detected: security alert",
+          "Urgency language detected",
+          "Credential request language detected",
+          "Account threat language detected",
+          "Financial request language detected",
+          "Extracted URL classified as phishing: http://192.0.2.1/login/verify-account?password=x",
+          "Email ML suspicious-class score: 99.94% (threshold 52%). This signal does not establish phishing."
+        ],
+        "base_classification": "Phishing",
+        "email_ml_classification": "Suspicious",
+        "email_ml_score": 0.9993646022456871,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "Risk flagged",
+      "duration_ms": 33.38,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E08",
+      "type": "email",
+      "input": {
+        "id": "E08",
+        "name": "Password theft without a URL",
+        "kind": "phishing_style",
+        "sender": "helpdesk@company-support.example",
+        "subject": "Urgent account verification",
+        "body": "Your account is suspended. Please send your password and login credentials immediately to avoid payment penalties."
+      },
+      "result": {
+        "valid": true,
+        "sender": "helpdesk@company-support.example",
+        "subject": "Urgent account verification",
+        "classification": "Phishing",
+        "email_classification": "Phishing",
+        "email_score": 75,
+        "sender_checked": true,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Suspicious phrase detected: urgent",
+          "Suspicious phrase detected: password",
+          "Suspicious phrase detected: login",
+          "Suspicious phrase detected: suspended",
+          "Suspicious phrase detected: payment",
+          "Urgency language detected",
+          "Credential request language detected",
+          "Account threat language detected",
+          "Financial request language detected",
+          "Email ML suspicious-class score: 99.55% (threshold 52%). This signal does not establish phishing."
+        ],
+        "base_classification": "Phishing",
+        "email_ml_classification": "Suspicious",
+        "email_ml_score": 0.9955355296270282,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "Risk flagged",
+      "duration_ms": 3.45,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E09",
+      "type": "email",
+      "input": {
+        "id": "E09",
+        "name": "Prize/card-details request",
+        "kind": "phishing_style",
+        "sender": "rewards@prize.example",
+        "subject": "You won a prize",
+        "body": "Congratulations! To claim your reward, reply with your card number and security code today."
+      },
+      "result": {
+        "valid": true,
+        "sender": "rewards@prize.example",
+        "subject": "You won a prize",
+        "classification": "Suspicious",
+        "email_classification": "Safe",
+        "email_score": 15,
+        "sender_checked": true,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Credential request language detected",
+          "Email ML suspicious-class score: 99.73% (threshold 52%). This signal does not establish phishing."
+        ],
+        "base_classification": "Safe",
+        "email_ml_classification": "Suspicious",
+        "email_ml_score": 0.9973275230156008,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "Risk flagged",
+      "duration_ms": 3.38,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E10",
+      "type": "email",
+      "input": {
+        "id": "E10",
+        "name": "Encoded HTML destination",
+        "kind": "phishing_style",
+        "sender": "alice@example.com",
+        "subject": "Document",
+        "body": "<a href=\"http&#58;//192.0.2.1/login/verify-account?password=x\">Open document</a>"
+      },
+      "result": {
+        "valid": true,
+        "sender": "alice@example.com",
+        "subject": "Document",
+        "classification": "Phishing",
+        "email_classification": "Safe",
+        "email_score": 0,
+        "sender_checked": true,
+        "urls": [
+          "http://192.0.2.1/login/verify-account?password=x"
+        ],
+        "url_results": [
+          {
+            "url": "http://192.0.2.1/login/verify-account?password=x",
+            "valid": true,
+            "analysis_complete": true,
+            "classification": "Phishing",
+            "rule_classification": "Phishing",
+            "rule_score": 55,
+            "ml_classification": "Phishing",
+            "ml_phishing_score": 0.9834287833956415,
+            "ml_threshold": 0.6849100419271839,
+            "explanations": [
+              "Machine-learning model classified the URL as phishing",
+              "Rule-based threat score reached the phishing range",
+              "URL uses an IP address instead of a domain name",
+              "URL does not use HTTPS",
+              "Suspicious keyword detected: login",
+              "Suspicious keyword detected: verify",
+              "Suspicious keyword detected: account",
+              "Suspicious keyword detected: password"
+            ]
+          }
+        ],
+        "phishing_urls": [
+          "http://192.0.2.1/login/verify-account?password=x"
+        ],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Extracted URL classified as phishing: http://192.0.2.1/login/verify-account?password=x",
+          "Email ML suspicious-class score: 87.64% (threshold 52%). This signal does not establish phishing."
+        ],
+        "base_classification": "Phishing",
+        "email_ml_classification": "Suspicious",
+        "email_ml_score": 0.8763927831836033,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "Risk flagged",
+      "duration_ms": 29.73,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E11",
+      "type": "email",
+      "input": {
+        "id": "E11",
+        "name": "Malformed embedded link",
+        "kind": "incomplete",
+        "sender": "alice@example.com",
+        "subject": "Document",
+        "body": "Read https://[broken"
+      },
+      "result": {
+        "valid": true,
+        "sender": "alice@example.com",
+        "subject": "Document",
+        "classification": "Suspicious",
+        "email_classification": "Safe",
+        "email_score": 0,
+        "sender_checked": true,
+        "urls": [
+          "https://[broken"
+        ],
+        "url_results": [
+          {
+            "url": "https://[broken",
+            "valid": false,
+            "error": "Invalid IPv6 URL"
+          }
+        ],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": false,
+        "explanations": [
+          "Could not analyze URL https://[broken: Invalid IPv6 URL",
+          "Analysis is incomplete; unchecked links cannot be considered safe.",
+          "Email ML suspicious-class score: 75.36% (threshold 52%). This signal does not establish phishing."
+        ],
+        "base_classification": "Suspicious",
+        "email_ml_classification": "Suspicious",
+        "email_ml_score": 0.7535824305240166,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "Incomplete reported",
+      "duration_ms": 3.05,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E12",
+      "type": "email",
+      "input": {
+        "id": "E12",
+        "name": "Phishing link plus malformed link",
+        "kind": "phishing_incomplete",
+        "sender": "alice@example.com",
+        "subject": "Document",
+        "body": "http://192.0.2.1/login/verify-account?password=x https://[broken"
+      },
+      "result": {
+        "valid": true,
+        "sender": "alice@example.com",
+        "subject": "Document",
+        "classification": "Phishing",
+        "email_classification": "Safe",
+        "email_score": 10,
+        "sender_checked": true,
+        "urls": [
+          "http://192.0.2.1/login/verify-account?password=x",
+          "https://[broken"
+        ],
+        "url_results": [
+          {
+            "url": "http://192.0.2.1/login/verify-account?password=x",
+            "valid": true,
+            "analysis_complete": true,
+            "classification": "Phishing",
+            "rule_classification": "Phishing",
+            "rule_score": 55,
+            "ml_classification": "Phishing",
+            "ml_phishing_score": 0.9834287833956415,
+            "ml_threshold": 0.6849100419271839,
+            "explanations": [
+              "Machine-learning model classified the URL as phishing",
+              "Rule-based threat score reached the phishing range",
+              "URL uses an IP address instead of a domain name",
+              "URL does not use HTTPS",
+              "Suspicious keyword detected: login",
+              "Suspicious keyword detected: verify",
+              "Suspicious keyword detected: account",
+              "Suspicious keyword detected: password"
+            ]
+          },
+          {
+            "url": "https://[broken",
+            "valid": false,
+            "error": "Invalid IPv6 URL"
+          }
+        ],
+        "phishing_urls": [
+          "http://192.0.2.1/login/verify-account?password=x"
+        ],
+        "suspicious_urls": [],
+        "analysis_complete": false,
+        "explanations": [
+          "Suspicious phrase detected: password",
+          "Suspicious phrase detected: login",
+          "Could not analyze URL https://[broken: Invalid IPv6 URL",
+          "Extracted URL classified as phishing: http://192.0.2.1/login/verify-account?password=x",
+          "Analysis is incomplete; unchecked links cannot be considered safe.",
+          "Email ML did not exceed its suspicious-class threshold (40.09% < 52%)."
+        ],
+        "base_classification": "Phishing",
+        "email_ml_classification": "Legitimate",
+        "email_ml_score": 0.4009131652991523,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "Phishing retained; incomplete",
+      "duration_ms": 34.08,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E13",
+      "type": "email",
+      "input": {
+        "id": "E13",
+        "name": "Missing sender",
+        "kind": "missing_sender",
+        "sender": "",
+        "subject": "Meeting tomorrow",
+        "body": "Hi Bob, see you at the meeting tomorrow."
+      },
+      "result": {
+        "valid": true,
+        "sender": "",
+        "subject": "Meeting tomorrow",
+        "classification": "Safe",
+        "email_classification": "Safe",
+        "email_score": 0,
+        "sender_checked": false,
+        "urls": [],
+        "url_results": [],
+        "phishing_urls": [],
+        "suspicious_urls": [],
+        "analysis_complete": true,
+        "explanations": [
+          "Sender was not provided; sender-format checks were skipped",
+          "Email ML did not exceed its suspicious-class threshold (0.17% < 52%)."
+        ],
+        "base_classification": "Safe",
+        "email_ml_classification": "Legitimate",
+        "email_ml_score": 0.0016877659073377585,
+        "email_ml_threshold": 0.5183699482726079
+      },
+      "assessment": "Optional sender omission explained",
+      "duration_ms": 3.32,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E14",
+      "type": "email",
+      "input": {
+        "id": "E14",
+        "name": "Empty email",
+        "kind": "invalid",
+        "sender": "",
+        "subject": "",
+        "body": ""
+      },
+      "result": {
+        "valid": false,
+        "error": "Email input is empty"
+      },
+      "assessment": "Rejected correctly",
+      "duration_ms": 0.0,
+      "web_matches_analyzer": true
+    },
+    {
+      "id": "E15",
+      "type": "email",
+      "input": {
+        "id": "E15",
+        "name": "Sender without content",
+        "kind": "invalid",
+        "sender": "alice@example.com",
+        "subject": "",
+        "body": ""
+      },
+      "result": {
+        "valid": false,
+        "error": "Email subject and body cannot both be empty"
+      },
+      "assessment": "Rejected correctly",
+      "duration_ms": 0.0,
+      "web_matches_analyzer": true
+    }
+  ]
+}

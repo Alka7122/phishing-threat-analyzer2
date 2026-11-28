@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+.env
+
+.idea/
+.vscode/
+
+data/*.csv
+data/email/*.csv
+models/*.pkl
+# Generated training caches and public dataset snapshots
+data/.cache/
+data/*.zip
+models/*-validation.json

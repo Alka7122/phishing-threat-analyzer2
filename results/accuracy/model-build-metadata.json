@@ -1,0 +1,67 @@
+{
+  "url_classifier.pkl": {
+    "threshold": 0.6849100419271839,
+    "label_mapping": {
+      "0": "Legitimate",
+      "1": "Phishing"
+    },
+    "training_rows": 160000,
+    "calibration_rows": 117817,
+    "validation_rows": 94276,
+    "validation_metrics": {
+      "rows": 94276,
+      "tn": 56803,
+      "fp": 1159,
+      "fn": 7151,
+      "tp": 29163,
+      "false_positive_rate": 0.019995859356129877,
+      "precision": 0.9617769276432953,
+      "recall": 0.8030787024288153,
+      "f1": 0.8752926346119214,
+      "accuracy": 0.9118545547116975,
+      "threshold": 0.6849100419271839
+    },
+    "training_source": "PhreshPhish + PhiUSIIL",
+    "source_revision": "eca603e0ecd4f698f8d4d226c088659e72681239",
+    "decision_policy": "validation_f1_with_false_positive_rate_at_most_0.02",
+    "model_type": "url_ensemble_v2",
+    "text_format_version": "url_lexical_v2",
+    "sha256": "0e38943b89b7c96faa989d1e694c2cf0291a6a021eeb295bb0d1d6c37ce6b92b",
+    "bytes": 94104387
+  },
+  "email_logistic_regression.pkl": {
+    "threshold": 0.5183699482726079,
+    "label_mapping": {
+      "0": "Legitimate",
+      "1": "Suspicious"
+    },
+    "text_format_version": "subject_body_visible_v2",
+    "positive_class_meaning": "suspicious_email",
+    "model_type": "email_word_char_v2",
+    "training_sources": [
+      "CEAS_08",
+      "SpamAssassin",
+      "Enron",
+      "OWASP security advice"
+    ],
+    "training_rows": 52314,
+    "calibration_rows": 11235,
+    "validation_rows": 11159,
+    "validation_metrics": {
+      "rows": 11159,
+      "tn": 5535,
+      "fp": 57,
+      "fn": 57,
+      "tp": 5510,
+      "false_positive_rate": 0.0101931330472103,
+      "precision": 0.9897610921501706,
+      "recall": 0.9897610921501706,
+      "f1": 0.9897610921501706,
+      "accuracy": 0.9897840308271351,
+      "threshold": 0.5183699482726079
+    },
+    "decision_policy": "validation_f1_with_false_positive_rate_at_most_0.02",
+    "sha256": "9d351ab2f883c4c57dccdac55a0057dfe9d33cbec0180671b50355dc15347be3",
+    "bytes": 4065859
+  }
+}

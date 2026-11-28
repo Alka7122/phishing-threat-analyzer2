@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Threat Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% macro percent(value, digits=2) -%}
+        {%- if value is none -%}Unavailable
+        {%- else -%}{{ ("%." ~ digits ~ "f") | format(value * 100) }}%
+        {%- endif -%}
+    {%- endmacro %}
+    {% macro status(result) %}
+        <div class="classification {{ result.classification | lower }}">
+            {{ result.classification | verdict_label }}
+        </div>
+        {% if not result.get('analysis_complete', true) %}
+            <p class="error-message" role="status">
+                Analysis incomplete. Some checks could not run; review the explanations below.
+            </p>
+        {% endif %}
+    {% endmacro %}
+    {% macro explanations(result) %}
+        <div class="explanation-card">
+            <h3>Explanation</h3>
+            <ul>{% for explanation in result.explanations %}<li>{{ explanation }}</li>{% endfor %}</ul>
+        </div>
+    {% endmacro %}
+    <header class="page-header">
+        <div class="container">
+            <h1>Phishing Threat Analyzer</h1>
+            <p>Analyze URLs and emails using cybersecurity rules and machine learning.</p>
+        </div>
+    </header>
+    <main class="container">
+        <p class="description">
+            Results are automated indicators, not a guarantee of safety.
+            Model scores reflect the data used to train the detector.
+            Suspicious links are checked locally without visiting them.
+        </p>
+        {% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
+        <section class="analysis-grid">
+            <div class="card">
+                <h2>URL Analysis</h2>
+                <p class="description">Check an HTTP or HTTPS URL using rules and a URL model.</p>
+                <form method="POST" class="analysis-form">
+                    <input type="hidden" name="analysis_type" value="url">
+                    <label for="url">URL</label>
+                    <input type="text" id="url" name="url" placeholder="https://example.com"
+                           maxlength="{{ max_url_length }}" value="{{ form.get('url', '') }}">
+                    <button type="submit">Analyze URL</button>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Email Analysis</h2>
+                <p class="description">
+                    Paste plain text or HTML email content. Up to 100 unique HTTP(S) links
+                    and {{ max_email_characters }} total input characters are supported.
+                </p>
+                <form method="POST" class="analysis-form">
+                    <input type="hidden" name="analysis_type" value="email">
+                    <label for="sender">Sender</label>
+                    <input type="text" id="sender" name="sender" placeholder="sender@example.com"
+                           value="{{ form.get('sender', '') }}">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="Email subject"
+                           value="{{ form.get('subject', '') }}">
+                    <label for="body">Body</label>
+                    <textarea id="body" name="body" rows="7" maxlength="{{ max_email_characters }}"
+                              placeholder="Paste the email body here...">{{ form.get('body', '') }}</textarea>
+                    <button type="submit">Analyze Email</button>
+                </form>
+            </div>
+        </section>
+        {% if url_result %}
+            <section class="result-section">
+                <h2>URL Analysis Result</h2>
+                <p><strong>Analyzed URL:</strong> {{ url_result.url }}</p>
+                {{ status(url_result) }}
+                <div class="result-grid">
+                    <div class="result-card">
+                        <h3>Rule-Based Analysis</h3>
+                        <p><strong>Classification:</strong> {{ url_result.rule_classification | verdict_label }}</p>
+                        <p><strong>Threat score:</strong> {{ url_result.rule_score }} / 100</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Machine Learning</h3>
+                        <p><strong>Classification:</strong> {{ url_result.ml_classification }}</p>
+                        <p><strong>ML phishing score:</strong> {{ percent(url_result.ml_phishing_score) }}</p>
+                        <p><strong>Decision threshold:</strong> {{ percent(url_result.ml_threshold) }}</p>
+                    </div>
+                </div>
+                {{ explanations(url_result) }}
+            </section>
+        {% endif %}
+        {% if email_result %}
+            <section class="result-section">
+                <h2>Email Analysis Result</h2>
+                {{ status(email_result) }}
+                <div class="result-grid">
+                    <div class="result-card">
+                        <h3>Rule-Based Email Analysis</h3>
+                        <p><strong>Classification:</strong> {{ email_result.email_classification | verdict_label }}</p>
+                        <p><strong>Threat score:</strong> {{ email_result.email_score }} / 100</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Email Machine Learning</h3>
+                        <p><strong>Classification:</strong> {{ email_result.email_ml_classification }}</p>
+                        <p><strong>ML suspicious-class score:</strong> {{ percent(email_result.email_ml_score) }}</p>
+                        <p><strong>Decision threshold:</strong> {{ percent(email_result.email_ml_threshold) }}</p>
+                        <p class="description">This model detects broad suspicious content; a positive score alone does not establish phishing.</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Rule + URL Result</h3>
+                        <p><strong>Classification:</strong> {{ email_result.base_classification | verdict_label }}</p>
+                        <p><strong>Sender:</strong> {{ email_result.sender or "Missing" }}</p>
+                        <p><strong>Subject:</strong> {{ email_result.subject or "Missing" }}</p>
+                    </div>
+                </div>
+                <div class="explanation-card">
+                    <h3>Extracted URLs</h3>
+                    {% if email_result.urls %}
+                        <ul>{% for url in email_result.urls %}<li>{{ url }}</li>{% endfor %}</ul>
+                    {% else %}<p>No HTTP(S) URLs detected.</p>{% endif %}
+                </div>
+                {% if email_result.url_results %}
+                    <div class="explanation-card">
+                        <h3>URL Analysis Results</h3>
+                        {% for result in email_result.url_results %}
+                            <div class="url-result">
+                                <p><strong>URL:</strong> {{ result.url }}</p>
+                                {% if result.valid %}
+                                    <p><strong>Classification:</strong> {{ result.classification | verdict_label }}</p>
+                                    <p><strong>Rule score:</strong> {{ result.rule_score }}</p>
+                                    <p><strong>ML phishing score:</strong> {{ percent(result.ml_phishing_score) }}</p>
+                                    {% if not result.get('analysis_complete', true) %}
+                                        <p>Some checks are unavailable.</p>
+                                    {% endif %}
+                                {% else %}
+                                    <p><strong>Unable to analyze:</strong> {{ result.error }}</p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {{ explanations(email_result) }}
+            </section>
+        {% endif %}
+    </main>
+    <footer>Intelligent Phishing URL &amp; Email Threat Analyzer</footer>
+</body>
+</html>
